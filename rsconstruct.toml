@@ -297,7 +297,8 @@ src_dirs = ["src", "doc", "exercises_embedded", "misc"]
 src_files = ["PLAN.md", "README.md"]
 
 [processor.checker.zspell]
-src_dirs = ["src"]
+src_dirs = ["src", "doc", "exercises_embedded", "misc"]
+src_files = ["PLAN.md", "README.md"]
 
 # [processor.checker.checkpatch]
 # src_dirs = ["src/kernel"]
