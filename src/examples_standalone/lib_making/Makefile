@@ -37,16 +37,16 @@ clean: $(ALL_DEPS)
 	$(Q)-rm -f *.o $(EXE_NAME) $(SO_NAME)
 
 .PHONY: run
-run: $(ALL_DEPS)
+run: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)LD_LIBRARY_PATH=. ./$(EXE_NAME)
 
-show_results: $(ALL_DEPS)
+show_results: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)ldd $(SO_NAME)
 	$(Q)ldd $(EXE_NAME)
 
-show_results_verbose: $(ALL_DEPS)
+show_results_verbose: $(SO_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)ldd -v $(SO_NAME)
 	$(Q)ldd -u $(SO_NAME)

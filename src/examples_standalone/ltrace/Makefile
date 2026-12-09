@@ -37,16 +37,16 @@ clean: $(ALL_DEPS)
 	$(Q)-rm -f *.o $(EXE_NAME) $(SO_NAME)
 
 .PHONY: run
-run: $(ALL_DEPS)
+run: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)LD_LIBRARY_PATH=. ./$(EXE_NAME)
 
 .PHONY: trace
-trace: $(ALL_DEPS)
+trace: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)LD_LIBRARY_PATH=. ltrace ./$(EXE_NAME)
 
 .PHONY: trace_only_func
-trace_only_func: $(ALL_DEPS)
+trace_only_func: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)LD_LIBRARY_PATH=. ltrace -e func ./$(EXE_NAME)

@@ -56,16 +56,16 @@ clean: $(ALL_DEPS)
 	$(Q)-rm -f *.o $(EXE_NAME) *.so *.stamp
 
 .PHONY: run
-run: $(ALL_DEPS)
+run: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)LD_LIBRARY_PATH=. ./$(EXE_NAME)
 
-show_results: $(ALL_DEPS)
+show_results: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
-	$(Q)ldd $(SO_NAME)
+	$(Q)ldd $(SO_ADD_NAME) $(SO_SUB_NAME) $(SO_MIS_NAME)
 	$(Q)ldd $(EXE_NAME)
 
-show_results_verbose: $(ALL_DEPS)
+show_results_verbose: $(SO_ADD_NAME) $(SO_SUB_NAME) $(SO_MIS_NAME) $(ALL_DEPS)
 	$(info doing [$@])
-	$(Q)ldd -v $(SO_NAME)
-	$(Q)ldd -u $(SO_NAME)
+	$(Q)ldd -v $(SO_ADD_NAME) $(SO_SUB_NAME) $(SO_MIS_NAME)
+	$(Q)ldd -u $(SO_ADD_NAME) $(SO_SUB_NAME) $(SO_MIS_NAME)

@@ -45,7 +45,7 @@ clean: $(ALL_DEPS)
 	$(Q)-rm -f $(SO_OBJECTS) $(EXE_OBJECTS) $(EXE_NAME) $(SO_NAME)
 
 .PHONY: run
-run: $(ALL_DEPS)
+run: $(EXE_NAME) $(ALL_DEPS)
 	$(info doing [$@])
 	$(Q)LD_LIBRARY_PATH=. ./$(EXE_NAME)
 
