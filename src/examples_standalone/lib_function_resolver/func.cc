@@ -18,9 +18,8 @@
 
 #include <firstinclude.h>
 #include <stdio.h>	// for printf(3)
-#include <stdlib.h>	// for srand(3), rand(3)
 #include <sys/types.h>	// for getpid(2)
-#include <unistd.h>	// for getpid(2)
+#include <unistd.h>	// for getpid(2), write(2)
 
 static int func_imp1(int a, int b) {
 	printf("in func_imp1\n");
@@ -32,12 +31,22 @@ static int func_imp2(int a, int b) {
 	return a-b;
 }
 
-// the resolver function must be a C function
+/*
+ * The resolver function must be a C function.
+ *
+ * It runs inside the dynamic linker, while it is still relocating the
+ * program and before libc has been initialized. It must not use stdio,
+ * malloc(3) or anything else that depends on an initialized libc: printf(3)
+ * to a terminal allocates the stdout buffer here and crashes. Plain system
+ * calls like write(2) and getpid(2) are safe.
+ */
 extern "C" {
 static int (*resolve_func ())(int, int){
-	printf("selecting implementation now...\n");
-	srand(getpid());
-	if(rand()%2) {
+	const char msg[]="selecting implementation now...\n";
+	if(write(STDOUT_FILENO, msg, sizeof(msg)-1)==-1) {
+		// nothing sensible to do about it in a resolver
+	}
+	if(getpid()%2) {
 		return func_imp1;
 	} else {
 		return func_imp2;
