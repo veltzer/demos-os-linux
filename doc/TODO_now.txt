@@ -24,8 +24,6 @@
 	us_helper.h to low_level.h
 - do example that shows that performance of SCHED_OTHER and SCHED_FIFO
 	is the same when all is quiet.
-- wrapper_compile.py and wrapper_make.pl should be moved to templar (and the
-	perl script should be rewritten in python)
 - do a demo of mq_open.
 - do example of backwards compatible C object oriented code.
 	union - to hide data.

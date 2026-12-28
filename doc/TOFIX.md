@@ -21,7 +21,6 @@ Findings from a code scan on 2026-10-04.
 ## Low
 
 - `tera.snippets/main.md.tera:24` - "Only ia64 is supported": ia64 is Itanium. The repo targets x86_64 (`rsconstruct.toml` pins `/usr/lib/gcc/x86_64-linux-gnu/15`, and has an aarch64 cross example).
-- `doc/rsconstruct_port_mission.md:156` - says to delete `wrapper_compile.py` once nothing references it (nothing does now: `scripts/wrapper_compile.py` is dead). Delete `scripts/wrapper_compile.py` and bring the port doc up to date with the finished port (`Makefile.mk` and the standalone Makefiles are gone too).
 - `pyproject.toml:13` - `pytest` is in the dev group, but the repo has no Python tests and no pytest processor. Remove it. `pyproject.toml:23` `mypy_path = "src:python:scripts"` names a `python/` dir that does not exist (and `src/` has no Python). Set it to `scripts`.
 - `support/redirector.html`, `support/astyle.cfg`, `support/uncrustify.cfg`, `support/uncrustify.full.cfg` - nothing references them (`code_formatting` has its own configs), and `redirector.html` points at a `static/favicon.ico` that does not exist. Delete them.
 - `.github/workflows/cicd.yml:66` - the image is rebuilt only when Dockerfile/rsconstruct.toml/pyproject.toml/uv.lock/cicd.yml change. A new rsconstruct release is therefore not picked up until one of those files changes, despite the comment at line 25 about not running "against a stale rsconstruct". Add a scheduled (e.g. weekly) trigger, which already forces a rebuild through the non-push branch.
