@@ -36,7 +36,6 @@ replacement are listed at the end, in case one of them is missed.
 | `taplo`, `yamllint`               | `processor.checker.taplo`, `.iyamllint`               |
 | Python lint and types             | `processor.checker.ruff`, `processor.checker.pyrefly` |
 | `shellcheck`                      | `processor.checker.ishellcheck`                       |
-| Whole-project sanity script       | `processor.checker.script.check_all` (disabled)       |
 | OS packages                       | `[dependencies] system = [...]`                       |
 
 ## What became of each thing the Makefiles did
@@ -103,9 +102,9 @@ These existed in the Makefiles and nothing does them today.
 
 - **The `check_*` hygiene targets.** About 25 git-grep pipelines
   (`check_ws`, `check_main`, `check_include`, `check_exit`, ...).
-  `scripts/check_all.py` implements them again, but
-  `processor.checker.script.check_all` is `enabled = false`. The license
-  check alone was ported, as `processor.checker.license_header`.
+  `scripts/check_all.py` implements them again and can be run by hand, but
+  no processor runs it. The license check alone was ported, as
+  `processor.checker.license_header`.
 - **Disassembly and preprocessed output of every example** (`.dis` via
   `objdump --disassemble --source`, `.p` via `gcc -E`). A few standalone
   demos have a `dis` operation in their `demo.sh`; there is nothing for the
