@@ -1,0 +1,12 @@
+---
+libraries:
+  - name: throw
+    sources: [cxa_throw_replace_backtrace.c]
+    ldflags: [-ldl]
+
+programs:
+  - name: main.elf
+    sources: [main.cc]
+  - name: main_linked.elf
+    sources: [main.cc]
+    link: [throw]

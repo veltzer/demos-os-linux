@@ -1,0 +1,7 @@
+---
+cflags: [-g3]
+include_dirs: [src/include]
+
+programs:
+  - name: main.elf
+    sources: [main.c]

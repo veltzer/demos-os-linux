@@ -11,4 +11,4 @@ This
 * requires the `W` flag from the linker to prevent multiple declarations of the same constructor
 to create link errors.
 
-do `make show` to see this.
+do `./demo.sh show` to see this.

@@ -1,22 +1,18 @@
-include ../../../Makefile.mk
+# This is the one demo of this repository that make(1) builds, because make
+# is what it demonstrates. Everything else is described by a cc.yaml.
 
 # variables
 CFLAGS:=-O2 -Wall -Werror -I../../include
 
 .PHONY: all
-all: prog.$(SUFFIX_BIN)
-	$(info doing [$@])
-prog.$(SUFFIX_BIN): main.o add.o
-	$(info doing [$@])
-	$(Q)gcc -o $@ main.o add.o
+all: prog.elf
+prog.elf: main.o add.o
+	gcc -o $@ main.o add.o
 main.o: main.c
-	$(info doing [$@])
-	$(Q)gcc $(CFLAGS) -c -o $@ $<
+	gcc $(CFLAGS) -c -o $@ $<
 add.o: add.c
-	$(info doing [$@])
-	$(Q)gcc $(CFLAGS) -c -o $@ $<
+	gcc $(CFLAGS) -c -o $@ $<
 
 .PHONY: clean
 clean:
-	$(info doing [$@])
-	$(Q)-rm -f *.o prog.$(SUFFIX_BIN)
+	-rm -f *.o prog.elf

@@ -1,0 +1,23 @@
+---
+include_dirs: [src/include]
+
+libraries:
+  - name: lib1
+    sources: [lib1.cc]
+  - name: lib2
+    sources: [lib2.cc]
+    ldflags: [-ldl]
+  - name: m
+    sources: [lib2.cc]
+    ldflags: [-ldl]
+
+programs:
+  - name: main.elf
+    sources: [main.cc]
+    ldflags: [-lm]
+  - name: mainlib1.elf
+    sources: [main.cc]
+    link: [lib1]
+  - name: mainlib2.elf
+    sources: [main.cc]
+    link: [lib2]

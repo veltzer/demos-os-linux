@@ -1,0 +1,7 @@
+---
+cflags: [-mavx, -march=native, -O3]
+
+programs:
+  - name: simd.elf
+    sources: [simd.c]
+    ldflags: [-lm]

@@ -1,0 +1,32 @@
+---
+cflags:
+  - -Wall
+  - -Werror
+  - -Wno-error=deprecated-declarations
+  - -Wno-deprecated-declarations
+  - -g
+  - -pthread
+  - -D_REENTRANT
+include_dirs: [src/include]
+
+libraries:
+  - name: crash
+    sources: [crash.c, crashd.c]
+    cflags: [-DUSE_THREADS]
+    ldflags: [-lrt, -pthread]
+  - name: auto_crash
+    sources: [auto_crash.c]
+    link: [crash]
+    cflags: [-DUSE_THREADS]
+    ldflags: [-lrt, -pthread]
+
+programs:
+  - name: test.elf
+    sources: [test.c, crashd.c, crash.c]
+    ldflags: [-pthread, -rdynamic, -lrt]
+  - name: auto_test.elf
+    sources: [auto_test.c]
+    ldflags: [-pthread, -rdynamic, -lrt]
+  - name: naive_test.elf
+    sources: [naive.c]
+    ldflags: [-pthread, -rdynamic, -lrt]

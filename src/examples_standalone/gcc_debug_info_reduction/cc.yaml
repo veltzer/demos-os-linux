@@ -1,0 +1,22 @@
+---
+cxxflags: [-ggdb3]
+ldflags: [-lACE, -ldl, -lrt]
+
+programs:
+  - name: main.regular.elf
+    sources: [main1.cc, main2.cc]
+  - name: main.compressed.elf
+    sources: [main1.cc, main2.cc]
+    cxxflags: [-gz=zlib]
+  - name: main.split.elf
+    sources: [main1.cc, main2.cc]
+    cxxflags: [-gsplit-dwarf]
+  - name: main.d4.elf
+    sources: [main1.cc, main2.cc]
+    cxxflags: [-gdwarf-4]
+  - name: main.reddeb.elf
+    sources: [main1.cc, main2.cc]
+    cxxflags: [-femit-struct-debug-reduced, -gdwarf-2]
+  - name: main.reddeb2.elf
+    sources: [main1.cc, main2.cc]
+    cxxflags: [-femit-struct-debug-baseonly, -gdwarf-2]

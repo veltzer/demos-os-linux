@@ -1,0 +1,8 @@
+---
+cflags: [-Wall, -Werror, -O3]
+include_dirs: [src/include]
+
+programs:
+  - name: hello.elf
+    sources: [hello.c]
+    ldflags: [-s]

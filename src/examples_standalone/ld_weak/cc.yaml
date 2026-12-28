@@ -1,0 +1,7 @@
+---
+cflags: [-O2, -g3, -Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: main.elf
+    sources: [main.c, one.c, two.c]

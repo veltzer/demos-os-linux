@@ -1,0 +1,10 @@
+---
+cflags: [-Wall, -Werror, -O3, -g]
+include_dirs: [src/include]
+
+programs:
+  - name: foo.intel.elf
+    sources: [foo.c]
+  - name: foo.arm.elf
+    sources: [foo.c]
+    cc: aarch64-linux-gnu-gcc

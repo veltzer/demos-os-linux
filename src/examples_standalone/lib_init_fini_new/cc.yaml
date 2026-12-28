@@ -1,0 +1,14 @@
+---
+include_dirs: [src/include]
+
+libraries:
+  - name: foo
+    sources: [foo.cc]
+  - name: bar
+    sources: [bar.cc]
+
+programs:
+  - name: main.elf
+    sources: [main.cc]
+    link: [foo, bar]
+    ldflags: [-lpthread]

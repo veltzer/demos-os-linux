@@ -1,0 +1,10 @@
+---
+cflags: [-g3]
+include_dirs: [src/include]
+
+programs:
+  - name: main.forclient.elf
+    sources: [main.c]
+    ldflags: [-s]
+  - name: main.forhq.elf
+    sources: [main.c]

@@ -1,0 +1,7 @@
+---
+cxxflags: [-Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: prog.elf
+    sources: [time.cc, main.cc]

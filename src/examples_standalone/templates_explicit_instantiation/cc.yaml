@@ -1,0 +1,7 @@
+---
+cxxflags: [-Wall, -Werror, -fno-implicit-inline-templates, -fno-implicit-templates]
+include_dirs: [src/include]
+
+programs:
+  - name: out.elf
+    sources: [bar.cc, zoo.cc, ins.cc]

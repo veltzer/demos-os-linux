@@ -1,0 +1,7 @@
+---
+cxxflags: [-O2, -Wall, -Werror]
+include_dirs: [src/examples_standalone/gcc_weak, src/include]
+
+programs:
+  - name: main.elf
+    sources: [one.cc, two.cc, main.cc]

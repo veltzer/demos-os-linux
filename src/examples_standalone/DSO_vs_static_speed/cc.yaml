@@ -1,0 +1,11 @@
+---
+cflags: [-O2]
+
+libraries:
+  - name: shared
+    sources: [shared_lib.c]
+
+programs:
+  - name: main.elf
+    sources: [main.c, static_lib.c]
+    ldflags: [-ldl, -lrt]

@@ -1,0 +1,7 @@
+---
+objects:
+  - name: main1
+    sources: [main.c]
+    cflags:
+      - -Isrc/examples_standalone/quoted_includes/folder2
+      - -Isrc/examples_standalone/quoted_includes/folder1

@@ -1,0 +1,8 @@
+---
+cxxflags: [-g, -rdynamic, -Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: run_func_from_dso.elf
+    sources: [run_func_from_dso.cc]
+    ldflags: [-rdynamic, -ldl]

@@ -1,0 +1,17 @@
+---
+cxxflags: [-O2, -Wall, -Werror]
+include_dirs: [src/examples_standalone/gcc_static_linking_performance, src/include]
+
+libraries:
+  - name: something
+    lib_type: both
+    sources: [something.cc]
+
+programs:
+  - name: static.elf
+    sources: [main.cc]
+    link: [something]
+    ldflags: [-static]
+  - name: dynamic.elf
+    sources: [main.cc]
+    link: [something]

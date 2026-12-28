@@ -1,0 +1,13 @@
+---
+cxxflags: [-O2, -Wall, -Werror]
+include_dirs: [src/examples_standalone/gcc_static_linking_libc, src/include]
+
+programs:
+  - name: static1.elf
+    sources: [main.cc]
+    ldflags: [-static]
+  - name: static3.elf
+    sources: [main.cc]
+    ldflags: ["-Wl,-Bstatic", -lm, -lc, "-Wl,-Bdynamic"]
+  - name: dynamic.elf
+    sources: [main.cc]

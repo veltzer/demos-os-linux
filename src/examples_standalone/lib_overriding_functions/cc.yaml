@@ -1,0 +1,13 @@
+---
+cflags: [-O2, -Wall, -Werror]
+include_dirs: [src/include]
+
+libraries:
+  - name: mymath
+    sources: [cos.c]
+
+programs:
+  - name: main.elf
+    sources: [main.c]
+    link: [mymath]
+    ldflags: ["-Wl,-rpath,$ORIGIN/../lib"]

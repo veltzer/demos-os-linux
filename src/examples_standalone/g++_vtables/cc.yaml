@@ -1,0 +1,16 @@
+---
+cxxflags: [-Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: main.elf
+    sources:
+      - a.cc
+      - a_complete.cc
+      - b.cc
+      - b_complete.cc
+      - c.cc
+      - c_complete.cc
+      - d.cc
+      - d_complete.cc
+      - main.cc

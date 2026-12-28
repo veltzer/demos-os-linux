@@ -1,0 +1,8 @@
+---
+cflags: [-Wall, -Werror, -O3]
+include_dirs: [src/include]
+
+programs:
+  - name: hello_or_goodbye.elf
+    sources: [hello_or_goodbye.c]
+    ldflags: [-s]

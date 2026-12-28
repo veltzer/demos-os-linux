@@ -1,0 +1,13 @@
+---
+cxxflags: [-Wall, -Werror]
+include_dirs: [src/examples_standalone/templates_explicit_instantiation_advanced, src/include]
+
+objects:
+  - name: bar
+    sources: [bar.cc]
+  - name: zoo
+    sources: [zoo.cc]
+    cxxflags: [-fno-implicit-inline-templates, -fno-implicit-templates]
+  - name: ins
+    sources: [ins.cc]
+    cxxflags: [-fno-implicit-inline-templates, -fno-implicit-templates]

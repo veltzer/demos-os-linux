@@ -1,0 +1,14 @@
+---
+cxxflags: [-O2, -g3, -Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: memory_error.regular.elf
+    sources: [memory_error.cc]
+  - name: memory_error.efence.elf
+    sources: [memory_error.cc]
+    ldflags: [-lefence]
+  - name: memory_error.dmalloc.elf
+    sources: [memory_error.cc]
+    cxxflags: [-DDMALLOC]
+    ldflags: [-ldmalloc]

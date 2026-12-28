@@ -1,0 +1,7 @@
+---
+cxxflags: [-O2, -Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: main.elf
+    sources: [main.cc]

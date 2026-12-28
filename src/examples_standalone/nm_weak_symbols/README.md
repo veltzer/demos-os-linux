@@ -12,4 +12,4 @@ output of `nm`) gets into an object file:
 The example is compiled without optimization on purpose: with `-O2` the
 constructor is inlined into `main` and is not emitted at all.
 
-Do `make show` to see the weak symbols.
+Do `./demo.sh show` to see the weak symbols.

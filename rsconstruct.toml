@@ -69,13 +69,13 @@ system = [
 	"libssl-dev",
 	"libnuma-dev",
 	"liblttng-ust-dev",
-	# build helpers used by per-example Makefiles
+	# build helpers used by the demo.sh of the standalone examples
 	"uncrustify",
 	"indent",
 	"valgrind",
 	# aarch64 cross compiler for src/examples_standalone/cross_compilation
 	"gcc-aarch64-linux-gnu",
-	# tools referenced by example Makefiles to demonstrate observability,
+	# tools the demo.sh of the examples run to demonstrate observability,
 	# linking, and ELF concepts
 	"strace",
 	"ltrace",
@@ -187,7 +187,7 @@ args = [
 ]
 dep_inputs = ["cppcheck.cfg"]
 
-# One program per directory (each has a Makefile linking that directory's files): one run per directory.
+# One program per directory (each has a cc.yaml linking that directory's files): one run per directory.
 [processor.checker.cppcheck.standalone]
 src_dirs = ["src/examples_standalone", "src/exercises_standalone"]
 src_exclude_dirs = "${kernel_excludes}"
@@ -201,20 +201,25 @@ args = [
 ]
 dep_inputs = ["cppcheck.cfg"]
 
+# make(1) builds one demo only, the one that demonstrates make itself; every
+# other standalone demo is a cc.yaml (see processor.mass_generator.generic.cc).
 [processor.checker.make]
-src_dirs = ["src"]
-src_exclude_paths = ["Makefile"]
-src_exclude_dirs = "${kernel_excludes}"
-# The standalone demos compile in place: each Makefile leaves its binaries,
-# dependency files and logs beside its sources. Those are the
-# demonstration's throwaway by-products (gitignored), not outputs, so a
-# sandboxed make may write them. A checkout that has been built before
-# hides this, because make then has nothing to do; a fresh one (CI) writes
-# in 72 of these directories.
-sandbox_writable = [
-    "src/examples_standalone",
-    "src/exercises_standalone",
-]
+src_dirs = ["src/examples_standalone/make"]
+# That Makefile compiles in place and leaves its objects and its program
+# beside its sources. Those are the demonstration's throwaway by-products
+# (gitignored), not outputs, so a sandboxed make may write them.
+sandbox_writable = ["src/examples_standalone/make"]
+
+# A standalone demo whose build is a recipe that a cc.yaml cannot describe
+# (profile guided optimization, precompiled headers, objcopy, ...) has a
+# build.sh, which runs that recipe in a temporary directory and fails if it
+# no longer works.
+[processor.checker.script.demo_build]
+command = "bash"
+src_dirs = ["src/examples_standalone", "src/exercises_standalone"]
+src_extensions = ["build.sh"]
+batch = false
+required_tools = ["gcc", "g++", "objcopy", "indent", "uncrustify", "strings", "cmp"]
 
 [analyzer.icpp]
 src_exclude_dirs = "${kernel_excludes}"

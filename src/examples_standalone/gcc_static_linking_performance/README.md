@@ -7,7 +7,7 @@ dynamic linking with that.
 
 The answer is quite a bit...:)
 
-run `make time` to see the difference between calling a billion functions
+run `./demo.sh time` to see the difference between calling a billion functions
 statically vs dynamically.
 
 Where does this difference come from? Two sources.

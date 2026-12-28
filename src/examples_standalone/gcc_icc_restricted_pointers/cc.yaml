@@ -1,0 +1,9 @@
+---
+include_dirs: [src/include]
+
+programs:
+  - name: main6.elf
+    sources: [main.cc]
+    cxxflags: [-mtune=native, -O2]
+  - name: main7.elf
+    sources: [main.cc]

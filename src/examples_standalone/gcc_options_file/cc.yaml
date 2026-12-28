@@ -1,0 +1,8 @@
+---
+cxxflags: [-O2, -Wall, -Werror, "@src/examples_standalone/gcc_options_file/options"]
+include_dirs: [src/include]
+dep_inputs: [options]
+
+programs:
+  - name: main.elf
+    sources: [main.cc]

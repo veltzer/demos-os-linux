@@ -1,0 +1,11 @@
+---
+include_dirs: [src/include]
+
+libraries:
+  - name: add
+    sources: [add.c]
+
+programs:
+  - name: main.elf
+    sources: [main.c]
+    ldflags: [-ldl]

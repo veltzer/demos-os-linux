@@ -1,0 +1,11 @@
+---
+cxxflags: [-Weffc++]
+include_dirs: [src/include]
+
+programs:
+  - name: demo.include.elf
+    sources: [demo.cc]
+    cxxflags: [-I, src/examples_standalone/gcc_prevent_warnings_on_system_includes/include]
+  - name: demo.isystem.elf
+    sources: [demo.cc]
+    cxxflags: [-isystem, src/examples_standalone/gcc_prevent_warnings_on_system_includes/include]

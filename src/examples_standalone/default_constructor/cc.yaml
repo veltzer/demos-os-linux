@@ -1,0 +1,7 @@
+---
+cxxflags: [-Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: main.elf
+    sources: [a.cc, b.cc, base.cc, main.cc, use1.cc, use2.cc]

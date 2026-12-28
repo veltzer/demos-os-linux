@@ -1,0 +1,9 @@
+---
+cxxflags: [-O2, -Wall, -Werror, -Wextra]
+include_dirs: [src/include]
+
+programs:
+  - name: header_only.elf
+    sources: [header_only/main.cc]
+  - name: split.elf
+    sources: [split/main.cc, split/counter.cc]

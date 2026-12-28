@@ -1,0 +1,6 @@
+---
+cflags: [-Wall, -Werror, -g3]
+
+programs:
+  - name: main.elf
+    sources: [main.c, rectangle.c]

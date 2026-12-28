@@ -20,12 +20,6 @@
 
 1. **The header comment says "store-load barrier" but the reordering in question is store-store** — The comment on line 7 says "the `CPU` may reorder the two stores so ready becomes visible before data". The barrier function is named `store_barrier` but uses `mfence` which is a full fence. The naming could be more precise (e.g., `store_store_barrier` or just `full_barrier`).
 
-## `Makefile`
-
-1. **No `.gitignore` for build artifacts** — The `.elf` files will show up in `git status`. A `.gitignore` with `*.elf` would keep the directory clean.
-
-1. **`Makefile` does not support `clang++`** — The other examples in this project build with both gcc and clang. A `CXX` variable defaulting to `g++` would make it easy to switch.
-
 ## README.md
 
 1. **README does not mention flag_data.cc** — It only describes the Dekker test. The flag+data example and its "why you will not see reordering on `x86`" story are missing.

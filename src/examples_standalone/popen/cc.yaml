@@ -1,0 +1,8 @@
+---
+cxxflags: [-Wall, -Werror, -O3]
+include_dirs: [src/include]
+
+programs:
+  - name: c_run.elf
+    sources: [c_run.cc]
+    ldflags: [-s]

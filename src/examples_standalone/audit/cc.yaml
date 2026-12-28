@@ -1,0 +1,11 @@
+---
+cxxflags: [-Wall, -Werror, -O2]
+include_dirs: [src/include]
+
+libraries:
+  - name: myaudit
+    sources: [myaudit.cc]
+
+programs:
+  - name: app.elf
+    sources: [app.cc]

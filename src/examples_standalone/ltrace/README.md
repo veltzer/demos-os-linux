@@ -2,9 +2,9 @@
 
 This example demonstrates how to use `ltrace(1)` to trace your own functions.
 
-just do `make trace` to see the trace.
+just do `./demo.sh trace` to see the trace.
 
-do `make trace_only_func` to trace only the function 'func' from our
+do `./demo.sh trace_only_func` to trace only the function 'func' from our
 own `libadd.so` DSO.
 
 to trace an app using `ltrace`:

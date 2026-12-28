@@ -6,5 +6,5 @@ This HOWTO shows how to do various things in this project
 - how to add debug info to a single example ?
 	add a line like:
 		EXTRA_COMPILE_FLAGS_BEFORE=-g3
-- how to see the command lines issued by make ?
-	make DO_MKDBG=1
+- how to see the command lines issued by the build ?
+	rsconstruct --show-child-processes --show-output build

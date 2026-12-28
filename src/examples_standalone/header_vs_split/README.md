@@ -15,4 +15,4 @@ Both programs print the same thing. The difference is in the object files:
   and the linker connects the two. No inlining across the two files happens
   (unless you ask for link time optimization).
 
-Do `make run` to run both and `make show` to see the symbols.
+Do `./demo.sh run` to run both and `./demo.sh show` to see the symbols.

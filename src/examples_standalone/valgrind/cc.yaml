@@ -1,0 +1,13 @@
+---
+cxxflags: [-Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: main.dbg.elf
+    sources: [leak.cc]
+    cxxflags: [-g3]
+    ldflags: [-lpthread]
+  - name: main.opt.elf
+    sources: [leak.cc]
+    cxxflags: [-O2]
+    ldflags: [-lpthread]

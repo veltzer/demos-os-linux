@@ -1,0 +1,28 @@
+---
+cflags: [-O2, -Wall, -Werror]
+include_dirs: [src/include]
+
+libraries:
+  - name: a
+    sources: [a.c]
+  - name: b
+    sources: [b.c]
+  - name: awithb
+    sources: [a.c]
+    link: [b]
+  - name: awithbrpath
+    sources: [a.c]
+    link: [b]
+    ldflags: ["-Wl,-rpath,$ORIGIN"]
+
+programs:
+  - name: main.elf
+    sources: [main.c]
+    link: [a, b]
+  - name: main_awithb.elf
+    sources: [main.c]
+    link: [awithb]
+    ldflags: ["-Wl,-rpath-link=@LIBDIR@"]
+  - name: main_awithbrpath.elf
+    sources: [main.c]
+    link: [awithbrpath]

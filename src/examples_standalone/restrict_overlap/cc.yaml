@@ -1,0 +1,11 @@
+---
+cflags: [-Wall, -Werror, --std=c99, -g3]
+include_dirs: [src/include]
+
+programs:
+  - name: restrict_opt.elf
+    sources: [restrict.c, res.c]
+    cflags: [-O3]
+  - name: restrict_dbg.elf
+    sources: [restrict.c, res.c]
+    cflags: [-O0]

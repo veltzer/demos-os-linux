@@ -17,7 +17,7 @@ with `-g`, because the build directory is recorded in the debug info
 (`DW_AT_comp_dir`) and the source path in `__FILE__`.
 `-ffile-prefix-map=OLD=NEW` rewrites those paths and makes them identical.
 
-Run `make diff` to see the recorded paths.
+Run `./demo.sh diff` to see the recorded paths.
 
 Other things that break reproducibility, not shown here: the order of
 the linker inputs (unsorted `$(wildcard)`), `ar` without deterministic

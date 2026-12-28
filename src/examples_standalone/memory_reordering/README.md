@@ -19,10 +19,11 @@ the store and the subsequent load within each thread, making it happen.
 ## Building and running
 
 ```bash
-make run
+rsconstruct build
+./demo.sh run
 ```
 
-This builds and runs two variants over `500` 000 iterations each:
+This runs two variants over `500` 000 iterations each:
 
 - `main_no_barriers.elf` — compiler barrier only, `CPU` free to reorder
 - `main_with_barriers.elf` — `mfence` instruction prevents reordering

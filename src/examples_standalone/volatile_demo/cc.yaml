@@ -1,0 +1,15 @@
+---
+cflags: [-Wall, -Werror, -O2]
+include_dirs: [src/include]
+
+libraries:
+  - name: callme
+    sources: [callme.c]
+
+programs:
+  - name: main.elf
+    sources: [main.c]
+    link: [callme]
+    ldflags: ["-Wl,-rpath,$ORIGIN/../lib"]
+  - name: volatile_demo.elf
+    sources: [volatile_demo.c]

@@ -1,0 +1,11 @@
+---
+cflags: [-O1, -g3, -Wall, -Werror, -fno-omit-frame-pointer]
+include_dirs: [src/include]
+
+programs:
+  - name: heap_bug.regular.elf
+    sources: [heap_bug.c]
+  - name: heap_bug.asan.elf
+    sources: [heap_bug.c]
+    cflags: [-fsanitize=address]
+    ldflags: [-fsanitize=address]

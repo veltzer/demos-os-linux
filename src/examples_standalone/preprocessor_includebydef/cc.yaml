@@ -1,0 +1,11 @@
+---
+cflags: [-Wall, -Werror]
+include_dirs: [src/include]
+
+programs:
+  - name: debug.elf
+    sources: [main.c]
+    cflags: [-DTYPE=DEBUG]
+  - name: release.elf
+    sources: [main.c]
+    cflags: [-DTYPE=RELEASE]

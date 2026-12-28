@@ -1,0 +1,14 @@
+---
+cflags: [-O2, -g3, -Wall, -Werror]
+include_dirs: [src/include]
+
+libraries:
+  - name: add
+    sources: [add.c]
+    ldflags: [-Xlinker, --entry=mymain]
+
+programs:
+  - name: main.elf
+    sources: [main.c]
+    link: [add]
+    ldflags: ["-Wl,-rpath,$ORIGIN/../lib"]

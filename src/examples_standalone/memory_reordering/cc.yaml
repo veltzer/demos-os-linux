@@ -1,0 +1,15 @@
+---
+cxxflags: [-O2, -pthread]
+ldflags: [-pthread]
+
+programs:
+  - name: main_no_barriers.elf
+    sources: [main.cc]
+  - name: main_with_barriers.elf
+    sources: [main.cc]
+    cxxflags: [-DUSE_BARRIERS]
+  - name: flag_data_no_barriers.elf
+    sources: [flag_data.cc]
+  - name: flag_data_with_barriers.elf
+    sources: [flag_data.cc]
+    cxxflags: [-DUSE_BARRIERS]

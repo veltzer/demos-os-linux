@@ -1,0 +1,8 @@
+---
+objects:
+  - name: main.pic
+    sources: [main.c]
+    cflags: [-fPIC]
+  - name: main.nopic
+    sources: [main.c]
+    cflags: [-fno-pic]

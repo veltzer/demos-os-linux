@@ -1,0 +1,7 @@
+---
+cxxflags: [-Wall, -Werror, -g3]
+include_dirs: [src/include]
+
+programs:
+  - name: out.elf
+    sources: [A.cc, use_a.cc]
