@@ -52,8 +52,8 @@ COPY rsconstruct.toml rsconstruct.lock pyproject.toml uv.lock ./
 # The image carries what belongs on the machine: the [dependencies] system
 # packages and the tools that only come as system packages (clang, ...).
 # Baking them in keeps the build job from installing them on every run.
-# What belongs to the project - uv, the repo's .venv (ruff, mypy,
-# pymakehelper, ...) and .rsconstruct/tools (rumdl, ...) - lives in the
+# What belongs to the project - uv, the repo's .venv (ruff, pyrefly,
+# pyyaml, ...) and .rsconstruct/tools (rumdl, ...) - lives in the
 # job's checkout, so the build job installs it there with `tool install
 # project`.
 RUN rsconstruct tool install machine
