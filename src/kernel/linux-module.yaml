@@ -8,6 +8,8 @@ modules:
     sources: [mod_complete.c]
   - name: mod_context_mod
     sources: [mod_context.c]
+  - name: mod_cpl_mod
+    sources: [mod_cpl.c]
   - name: mod_cpu_info_mod
     sources: [mod_cpu_info.c]
   - name: mod_dev_print_mod
