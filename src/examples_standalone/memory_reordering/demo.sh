@@ -26,14 +26,18 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	run)
+		need_built
 		echo "=== Dekker test: without barriers ==="
 		"${bin}/main_no_barriers.elf" 500000
 		echo "=== Dekker test: with barriers ==="

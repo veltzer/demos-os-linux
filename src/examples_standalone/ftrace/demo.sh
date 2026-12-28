@@ -27,17 +27,22 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	objdump)
+		need_built
 		objdump -D "${bin}/main.elf"
 		;;
 	objdump_pg)
+		need_built
 		objdump -D "${bin}/mainpg.elf"
 		;;
 	*)

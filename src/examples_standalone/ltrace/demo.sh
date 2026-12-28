@@ -29,20 +29,26 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	run)
+		need_built
 		LD_LIBRARY_PATH="${lib}" "${bin}/main.elf"
 		;;
 	trace)
+		need_built
 		LD_LIBRARY_PATH="${lib}" ltrace "${bin}/main.elf"
 		;;
 	trace_only_func)
+		need_built
 		LD_LIBRARY_PATH="${lib}" ltrace -e func "${bin}/main.elf"
 		;;
 	*)

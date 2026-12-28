@@ -29,21 +29,27 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	run)
+		need_built
 		LD_LIBRARY_PATH="${lib}" "${bin}/main.elf"
 		;;
 	show_results)
+		need_built
 		ldd "${lib}/libadd.so"
 		ldd "${bin}/main.elf"
 		;;
 	show_results_verbose)
+		need_built
 		ldd -v "${lib}/libadd.so"
 		# ldd -u exits 1 when it finds a dependency that is not used
 		ldd -u "${lib}/libadd.so" || true

@@ -201,15 +201,6 @@ args = [
 ]
 dep_inputs = ["cppcheck.cfg"]
 
-# make(1) builds one demo only, the one that demonstrates make itself; every
-# other standalone demo is a cc.yaml (see processor.mass_generator.generic.cc).
-[processor.checker.make]
-src_dirs = ["src/examples_standalone/make"]
-# That Makefile compiles in place and leaves its objects and its program
-# beside its sources. Those are the demonstration's throwaway by-products
-# (gitignored), not outputs, so a sandboxed make may write them.
-sandbox_writable = ["src/examples_standalone/make"]
-
 # A standalone demo whose build is a recipe that a cc.yaml cannot describe
 # (profile guided optimization, precompiled headers, objcopy, ...) has a
 # build.sh, which runs that recipe in a temporary directory and fails if it

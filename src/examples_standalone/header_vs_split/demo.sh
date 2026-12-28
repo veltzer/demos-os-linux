@@ -28,18 +28,23 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	run)
+		need_built
 		"${bin}/header_only.elf"
 		"${bin}/split.elf"
 		;;
 	show)
+		need_built
 		objects=$(find "${obj}" -name '*.o' | sort)
 		while IFS= read -r object
 		do

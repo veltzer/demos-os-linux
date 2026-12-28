@@ -31,29 +31,38 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	check_opt)
+		need_built
 		valgrind --tool=memcheck "${bin}/main.opt.elf"
 		;;
 	checkverbose_opt)
+		need_built
 		valgrind -v --tool=memcheck "${bin}/main.opt.elf"
 		;;
 	checkfull_opt)
+		need_built
 		valgrind --leak-check=full --tool=memcheck "${bin}/main.opt.elf"
 		;;
 	check_dbg)
+		need_built
 		valgrind --tool=memcheck "${bin}/main.dbg.elf"
 		;;
 	checkverbose_dbg)
+		need_built
 		valgrind -v --tool=memcheck "${bin}/main.dbg.elf"
 		;;
 	checkfull_dbg)
+		need_built
 		valgrind --leak-check=full --tool=memcheck "${bin}/main.dbg.elf"
 		;;
 	*)

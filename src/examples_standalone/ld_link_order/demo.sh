@@ -29,14 +29,18 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	ldd)
+		need_built
 		for file in "${lib}/liba.so" "${lib}/libb.so" "${lib}/libawithb.so" "${lib}/libawithbrpath.so" "${bin}/main.elf" "${bin}/main_awithb.elf" "${bin}/main_awithbrpath.elf"
 		do
 			echo "${file##*/}"
@@ -44,9 +48,11 @@ case "${operation}" in
 		done
 		;;
 	run_main)
+		need_built
 		LD_LIBRARY_PATH="${lib}" "${bin}/main.elf"
 		;;
 	run_main_awithb)
+		need_built
 		LD_LIBRARY_PATH="${lib}" "${bin}/main_awithb.elf"
 		;;
 	*)

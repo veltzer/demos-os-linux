@@ -31,11 +31,14 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 work=$(mktemp -d)
 trap 'rm -rf "${work}"' EXIT
@@ -53,6 +56,7 @@ case "${operation}" in
 		ls -l "${work}"
 		;;
 	sizes)
+		need_built
 		ls -l "${bin}"
 		;;
 	*)

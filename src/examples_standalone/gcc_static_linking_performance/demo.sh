@@ -27,14 +27,18 @@ fi
 operation="$1"
 shift
 
-if [[ ! -d "${out}" ]]
-then
-	echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
-	exit 1
-fi
+# an operation that uses what rsconstruct built says so first
+need_built() {
+	if [[ ! -d "${out}" ]]
+	then
+		echo "demo.sh: this demo is not built, run: rsconstruct build" >&2
+		exit 1
+	fi
+}
 
 case "${operation}" in
 	time)
+		need_built
 		echo "measuring dynamic"
 		LD_LIBRARY_PATH="${lib}" bash -c 'time -p "$1"' time "${bin}/dynamic.elf"
 		echo "measuring static"
